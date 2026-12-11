@@ -53,7 +53,6 @@ const slides: { title: string; body: ReactNode }[] = [
           <div><div className="n">₹61,545 crore</div><div className="t">fake ITC detected in FY25 across 25,009 fake firms. Their buyers lose that credit.</div></div>
           <div><div className="n">Since Aug 2023</div><div className="t">GSTN flags 3B claims above 2B automatically (DRC-01C, Rule 88D)</div></div>
         </div>
-        <p className="small muted">Picked from 10 ideas I scored on deadline urgency, rupee impact, whether it could be demoed in hours, and fit with an existing GST product. Also considered: a notice-reply drafter, a vendor compliance score, invoice checks for lenders, ITC on employee expenses.</p>
         <p className="src">
           Sources: GSTN "9 years of GST" report (active taxpayers 1.67 crore, Jun 2026); GSTR-3B filers 1.13 crore as of Apr 2023 (latest public count);
           fake-ITC figure from the Finance Ministry as reported by PTI, FY 2024-25; Rule 88D inserted by Notification 38/2023-CT.
@@ -74,8 +73,10 @@ const slides: { title: string; body: ReactNode }[] = [
               <tr><td>Personas and job story</td><td>Claude</td><td>AP manager, CA-firm partner, NBFC tax head. The job story: "before the 20th"</td></tr>
               <tr><td>Flow and screens</td><td>Claude</td><td>Load files → what's safe → what's wrong and why → who to chase → BFSI view</td></tr>
               <tr><td>Test data</td><td>Claude Code</td><td>Generator that plants every mismatch type in a GSTR-2B-shaped file</td></tr>
+              <tr><td>Design</td><td>Claude</td><td>Turned saved design references into a reusable review checklist, then restyled the app as a printed ledger and added a guided tour</td></tr>
             </tbody>
           </table>
+          <p className="small muted" style={{ marginTop: 16 }}>Picked from 10 ideas I scored on deadline urgency, rupee impact, whether it could be demoed in hours, and fit with an existing GST product. Also considered: a notice-reply drafter, a vendor compliance score, invoice checks for lenders, ITC on employee expenses.</p>
           <p className="small muted" style={{ marginTop: 16 }}><strong>The design decision made here:</strong> rules compute every rupee and AI only explains. That split is what makes AI acceptable in a tax workflow.</p>
         </div>
         <div>
@@ -156,7 +157,7 @@ itcavl=N, GSTIN typo, invoice-number formatting, only-in-2B."`}</pre>
             <p className="small faint">mostly spent on vendor follow-up</p>
           </div>
         </div>
-        <iframe src="/app?demo" title="Live prototype" className="noprint" style={{ width: '100%', height: 280, border: '1px solid var(--rule)', borderRadius: 3, marginTop: 16 }} />
+        <iframe src="/app?demo" title="Live prototype" className="noprint" style={{ width: '100%', height: 200, border: '1px solid var(--rule)', borderRadius: 3, marginTop: 16 }} />
         <p className="small muted">Working prototype: <a href="/app?demo">open it</a>. It loads synthetic data. Source code is linked in the write-up.</p>
       </>
     ),

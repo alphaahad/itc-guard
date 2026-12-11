@@ -99,7 +99,7 @@ pre.email { white-space: pre-wrap; font: 14px/1.6 var(--sans); background: #fff;
 
 /* Deck */
 .deck { min-height: 100vh; display: flex; flex-direction: column; }
-.slide { flex: 1; max-width: 1080px; width: 100%; margin: 0 auto; padding: var(--s7) var(--s6) var(--s5); }
+.slide { flex: 1; max-width: 1080px; width: 100%; margin: 0 auto; padding: var(--s5) var(--s6) var(--s4); }
 .slide .folio { font-size: 13px; color: var(--ink-3); margin-bottom: var(--s2); }
 .slide h2 { font-size: 30px; margin: 0 0 var(--s4); padding-bottom: var(--s3); border-bottom: 2px solid var(--rule-strong); }
 .slide h3 { font-size: 15px; margin: var(--s5) 0 var(--s2); }
@@ -120,7 +120,7 @@ pre.email { white-space: pre-wrap; font: 14px/1.6 var(--sans); background: #fff;
 .slide .big { font-size: 64px; line-height: 1; font-weight: 600; letter-spacing: -0.03em; margin: 0; }
 .slide .big.red { color: var(--red); }
 .slide .bigline { font-size: 22px; line-height: 1.35; font-weight: 500; letter-spacing: -0.01em; max-width: 30ch; margin: var(--s3) 0 0; }
-.figs { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s6); margin: var(--s5) 0; padding: var(--s4) 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.figs { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s6); margin: var(--s4) 0; padding: var(--s3) 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
 .figs .n { font-size: 30px; font-weight: 600; letter-spacing: -0.02em; }
 .figs .t { font-size: 14px; color: var(--ink-2); margin-top: 2px; }
 @media (max-width: 860px) { .figs { grid-template-columns: 1fr; gap: var(--s4); } }
