@@ -33,7 +33,8 @@ async function gemini(system: string, user: string, schema?: object): Promise<st
     let res: Response;
     try {
       res = await fetch(endpoint(m), {
-      signal: AbortSignal.timeout(20000),
+      // Lite models answer in 1-6 s when healthy; give up on a hung one quickly and move on.
+      signal: AbortSignal.timeout(m.includes('lite') ? 8000 : 20000),
       method: 'POST',
       headers: { 'content-type': 'application/json', 'x-goog-api-key': key },
       body: JSON.stringify({

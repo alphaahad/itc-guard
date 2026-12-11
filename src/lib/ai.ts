@@ -18,7 +18,8 @@ export async function explainRows(rows: ResultRow[]): Promise<{ map: Record<stri
   // Small parallel batches: each call is fast, and one slow or failed batch only falls back for its own rows.
   const batches: (typeof items)[] = [];
   for (let i = 0; i < items.length; i += 5) batches.push(items.slice(i, i + 5));
-  const results = await Promise.allSettled(batches.map((b) => post({ mode: 'explain', items: b })));
+  const once = (b: typeof items) => post({ mode: 'explain', items: b });
+  const results = await Promise.allSettled(batches.map((b) => once(b).catch(() => once(b))));
   let aiRows = 0;
   for (const r of results) {
     if (r.status !== 'fulfilled') continue;
