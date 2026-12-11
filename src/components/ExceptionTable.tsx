@@ -31,7 +31,7 @@ export function ExceptionTable({ rows, counts, expl, onExplain, explaining, aiSt
         <div className="row">
           {aiState === 'ai' && <span className="small green">Explained by AI</span>}
           {aiState === 'rules' && <span className="small amber">AI unavailable, showing rule-based text</span>}
-          <button className="primary" onClick={onExplain} disabled={explaining}>{explaining ? 'Explaining…' : 'Explain with AI'}</button>
+          <button className="primary" data-tour="explain" onClick={onExplain} disabled={explaining}>{explaining ? 'Explaining…' : 'Explain with AI'}</button>
         </div>
       </div>
 
@@ -54,11 +54,11 @@ export function ExceptionTable({ rows, counts, expl, onExplain, explaining, aiSt
             </tr>
           </thead>
           <tbody>
-            {shown.map((r) => {
+            {shown.map((r, idx) => {
               const d = r.book ?? r.portal!;
               const e = expl[r.id];
               return (
-                <tr key={r.id}>
+                <tr key={r.id} data-tour={idx === 0 ? 'first-row' : undefined}>
                   <td>
                     <div>{d.vendorName}</div>
                     <div className="small faint">{d.invoiceNo}, {d.date}</div>

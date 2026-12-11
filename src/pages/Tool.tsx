@@ -10,6 +10,10 @@ import { Masthead, lakh } from '../components/ui';
 import { ExceptionTable } from '../components/ExceptionTable';
 import { VendorPanel } from '../components/VendorPanel';
 import { BfsiPanel } from '../components/BfsiPanel';
+import { Tour, type TourStep } from '../components/Tour';
+
+const TOUR_KEY = 'itc-guard-tour-seen';
+const inFrame = window.self !== window.top;
 
 interface Data { books: Doc[]; portal: Doc[]; period: string; gstin: string; source: string }
 
@@ -26,6 +30,7 @@ export default function Tool() {
   const [aiState, setAiState] = useState<'idle' | 'ai' | 'rules'>('idle');
   const [regFile, setRegFile] = useState<File | null>(null);
   const [b2bFile, setB2bFile] = useState<File | null>(null);
+  const [touring, setTouring] = useState(false);
 
   const load = (books: Doc[], json: unknown, source: string) => {
     const p = parse2B(json);
@@ -48,7 +53,11 @@ export default function Tool() {
   };
 
   useEffect(() => {
-    if (new URLSearchParams(window.location.search).has('demo')) loadSample();
+    if (new URLSearchParams(window.location.search).has('demo')) {
+      loadSample().then(() => {
+        if (!inFrame && !localStorage.getItem(TOUR_KEY)) setTimeout(() => setTouring(true), 500);
+      });
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -57,6 +66,14 @@ export default function Tool() {
   const bfsiRes = useMemo(() => (data && s ? applyBfsi(rows, data.gstin, s.atRisk) : null), [rows, data, s]);
   const exceptions = rows.filter((r) => r.bucket !== 'matched');
   const shownExpl = useMemo(() => ({ ...Object.fromEntries(exceptions.map((r) => [r.id, fallbackExplain(r)])), ...expl }), [exceptions, expl]);
+
+  const endTour = () => { setTouring(false); localStorage.setItem(TOUR_KEY, '1'); };
+  const steps: TourStep[] = [
+    { target: 'summary', title: 'Start with the answer', body: 'How much input tax credit you can safely claim this month, how much is at risk, and how many days are left before GSTR-3B is due. The ledger on the right shows the breakdown.' },
+    { target: 'first-row', title: 'Every problem, worst first', body: 'Each invoice that doesn’t match GSTR-2B, sorted by rupees at risk, with the reason and the next step. Click “Explain with AI” above the list to get plain-English explanations.' },
+    { target: 'vendors', title: 'Chase the right vendors', body: 'Most of the risk sits with a few vendors. Click “Draft email” for one email that lists every invoice that vendor needs to fix.' },
+    { target: 'bfsi', title: 'Banks and NBFCs', body: 'Financial institutions on the 50% ITC option see different numbers. Tick this box to see what they can claim, and how common costs split across states.' },
+  ];
 
   const explain = async () => {
     setExplaining(true);
@@ -93,7 +110,7 @@ export default function Tool() {
 
       {data && s && (
         <>
-          <section className="block statement fade-in">
+          <section className="block statement fade-in" data-tour="summary">
             <div>
               <p className="headline">
                 You can safely claim <strong>{lakh(s.safeItc)}</strong> of the {lakh(s.bookItc)} ITC in your books.{' '}
@@ -104,7 +121,8 @@ export default function Tool() {
               </p>
               <p className="meta small">
                 <span className="mono">{data.gstin}</span>. {data.source}: {data.books.length} invoices in books, {data.portal.length} in GSTR-2B.{' '}
-                <button className="link small" onClick={() => setData(null)}>Load other files</button>
+                <button className="link small" onClick={() => setData(null)}>Load other files</button>{' '}
+                <button className="link small" onClick={() => setTouring(true)}>Take the tour</button>
               </p>
             </div>
             <table className="ledger">
@@ -122,7 +140,7 @@ export default function Tool() {
           </section>
 
           <section className="block row small" style={{ gap: 24, paddingTop: 12, paddingBottom: 12 }}>
-            <label className="row" style={{ gap: 6 }}><input type="checkbox" checked={bfsi} onChange={(e) => setBfsi(e.target.checked)} /> We are a bank or NBFC (50% ITC option)</label>
+            <label className="row" data-tour="bfsi" style={{ gap: 6 }}><input type="checkbox" checked={bfsi} onChange={(e) => setBfsi(e.target.checked)} /> We are a bank or NBFC (50% ITC option)</label>
             <label className="row" style={{ gap: 6 }}>Notice threshold ₹ <input type="number" step={50000} value={threshold} onChange={(e) => setThreshold(+e.target.value || 0)} style={{ width: 120 }} /></label>
             <span className="faint">The threshold is a setting, not a legal limit.</span>
           </section>
@@ -132,6 +150,7 @@ export default function Tool() {
           <ExceptionTable rows={rows} counts={s.counts} expl={shownExpl} onExplain={explain} explaining={explaining} aiState={aiState} />
 
           <VendorPanel vendors={s.vendors} period={periodLabel(data.period)} due={nice(s.dueDate)} />
+          {touring && <Tour steps={steps} onClose={endTour} />}
 
           <section className="block">
             <p className="small muted" style={{ maxWidth: '75ch' }}>

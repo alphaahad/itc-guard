@@ -28,7 +28,7 @@ export function VendorPanel({ vendors, period, due }: { vendors: VendorRisk[]; p
       <h2>Vendors to chase before {due}</h2>
       <p className="lede">Most ITC at risk sits with a few vendors. Draft one email per vendor that lists every invoice they need to fix.</p>
       <div className="split">
-        <table className="grid">
+        <table className="grid" data-tour="vendors">
           <thead><tr><th>Vendor</th><th className="num">Invoices</th><th className="num">At risk</th><th></th></tr></thead>
           <tbody>
             {vendors.slice(0, 12).map((x) => (

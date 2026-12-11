@@ -10,7 +10,8 @@ export function Masthead({ page }: { page: 'tool' | 'deck' | 'writeup' }) {
         <p>Know what input tax credit you can safely claim before you file GSTR-3B.</p>
       </div>
       <nav>
-        <a href="/" {...cur('tool')}>Prototype</a>
+        <a href="/">Overview</a>
+        <a href="/app" {...cur('tool')}>Prototype</a>
         <a href="/deck" {...cur('deck')}>Deck</a>
         <a href="/writeup" {...cur('writeup')}>Write-up</a>
       </nav>

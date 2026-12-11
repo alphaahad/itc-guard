@@ -2,7 +2,8 @@
 
 Pre-filing ITC check: reconcile the purchase register against GSTR-2B before GSTR-3B is due. A rules engine computes every rupee; Gemini only explains mismatches and drafts vendor emails.
 
-- `/`: prototype (click **Use sample data**; all data is synthetic)
+- `/`: overview of the submission
+- `/app`: prototype (`/app?demo` loads synthetic sample data and the tour)
 - `/deck`: 6-slide deck
 - `/writeup`: reflection
 

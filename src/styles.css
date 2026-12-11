@@ -134,3 +134,18 @@ pre.email { white-space: pre-wrap; font: 14px/1.6 var(--sans); background: #fff;
 .src { font-size: 12px; color: var(--ink-3); margin-top: var(--s5); }
 .src a { color: var(--ink-3); }
 .quote { font-size: 20px; line-height: 1.45; border-left: 2px solid var(--ink); padding-left: var(--s4); margin: var(--s4) 0; max-width: 52ch; }
+
+/* Cover */
+a.button { display: inline-block; text-decoration: none; font-size: 15px; padding: 10px 18px; border-radius: 3px; border: 1px solid var(--ink); }
+a.button.primary { background: var(--ink); color: var(--paper); }
+a.button.primary:hover { background: #000; color: var(--paper); }
+.cover-lede { font-size: 22px; line-height: 1.45; max-width: 46ch; margin: 0 0 var(--s5); letter-spacing: -0.01em; }
+.cover-list td:first-child a { font-weight: 600; font-size: 16px; }
+.cover-list td:last-child { color: var(--ink-3); font-size: 13px; vertical-align: top; padding-top: 9px; }
+
+/* Tour: dim everything except the target (stage the focus) */
+.tour-hole { position: fixed; z-index: 50; border-radius: 4px; box-shadow: 0 0 0 9999px rgba(22,24,29,.55); outline: 2px solid var(--paper); pointer-events: none; transition: top .25s cubic-bezier(.2,.8,.2,1), left .25s cubic-bezier(.2,.8,.2,1), width .25s cubic-bezier(.2,.8,.2,1), height .25s cubic-bezier(.2,.8,.2,1); }
+.tour-card { position: fixed; z-index: 51; width: min(360px, calc(100vw - 32px)); background: var(--paper); color: var(--ink); border-radius: 4px; padding: var(--s4); box-shadow: 0 8px 30px rgba(0,0,0,.18); transition: top .25s cubic-bezier(.2,.8,.2,1), left .25s cubic-bezier(.2,.8,.2,1); }
+.tour-card h3 { margin: 0 0 6px; font-size: 16px; }
+.tour-card p { margin: 0 0 var(--s4); font-size: 14.5px; color: var(--ink-2); }
+.tour-card .step { font-size: 12.5px; color: var(--ink-3); }

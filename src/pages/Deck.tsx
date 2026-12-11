@@ -156,8 +156,8 @@ itcavl=N, GSTIN typo, invoice-number formatting, only-in-2B."`}</pre>
             <p className="small faint">mostly spent on vendor follow-up</p>
           </div>
         </div>
-        <iframe src="/?demo" title="Live prototype" className="noprint" style={{ width: '100%', height: 280, border: '1px solid var(--rule)', borderRadius: 3, marginTop: 16 }} />
-        <p className="small muted">Working prototype: <a href="/?demo">open it</a>. It loads synthetic data. Source code is linked in the write-up.</p>
+        <iframe src="/app?demo" title="Live prototype" className="noprint" style={{ width: '100%', height: 280, border: '1px solid var(--rule)', borderRadius: 3, marginTop: 16 }} />
+        <p className="small muted">Working prototype: <a href="/app?demo">open it</a>. It loads synthetic data. Source code is linked in the write-up.</p>
       </>
     ),
   },
@@ -271,7 +271,7 @@ export default function Deck() {
     <div className="deck">
       {render(slides[i], i)}
       <div className="deck-nav small">
-        <a href="/">← Prototype</a>
+        <a href="/">← Overview</a>
         <span className="row">
           <button onClick={() => setI(Math.max(0, i - 1))} disabled={i === 0}>Prev</button>
           {i + 1} / {slides.length}
