@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import type { Doc } from '../lib/types';
 import { parse2B, parseRegister } from '../lib/parse';
 import { reconcile } from '../lib/match';
@@ -46,6 +46,11 @@ export default function Tool() {
     try { load(parseRegister(await regFile.text()), JSON.parse(await b2bFile.text()), `${regFile.name} + ${b2bFile.name}`); }
     catch (e) { setErr('Could not read files: ' + (e as Error).message); }
   };
+
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).has('demo')) loadSample();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const rows = useMemo(() => (data ? reconcile(data.books, data.portal) : []), [data]);
   const s = useMemo(() => (data ? summarise(rows, data.portal, data.period, { threshold }) : null), [rows, data, threshold]);

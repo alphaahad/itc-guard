@@ -1,7 +1,8 @@
 // Serverless function: the AI layer. It never computes tax. It receives facts produced by the
 // rules engine and turns them into plain-English reasons, next actions and vendor emails.
 
-const MODEL = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
+const env: Record<string, string | undefined> = typeof process !== 'undefined' ? process.env : {};
+const MODEL = env.GEMINI_MODEL || 'gemini-2.5-flash';
 const URL = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`;
 
 export const EXPLAIN_SYSTEM = `You are a GST reconciliation assistant for an Indian company's accounts-payable team.
@@ -23,7 +24,7 @@ Tone: {tone}.`;
 interface ExplainItem { id: string; bucket: string; facts: string[]; itc_at_risk: number; ims: string; vendor: string }
 
 async function gemini(system: string, user: string, schema?: object): Promise<string> {
-  const key = process.env.GEMINI_API_KEY;
+  const key = env.GEMINI_API_KEY;
   if (!key) throw new Error('NO_KEY');
   const res = await fetch(URL, {
     method: 'POST',

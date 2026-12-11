@@ -6,7 +6,9 @@ function devApi(): Plugin {
   return {
     name: 'dev-api',
     configureServer(server) {
-      server.middlewares.use('/api/explain', async (req, res) => {
+      server.middlewares.use('/api/explain', async (req, res, next) => {
+        // Only the POST endpoint; let Vite serve /api/explain.ts as a module (the deck imports its prompts).
+        if (req.method !== 'POST' || (req.url && req.url !== '/' && req.url !== '')) return next();
         let raw = '';
         for await (const chunk of req) raw += chunk;
         const mod = await server.ssrLoadModule('/api/explain.ts');
