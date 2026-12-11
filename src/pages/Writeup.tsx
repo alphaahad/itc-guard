@@ -42,7 +42,8 @@ export default function Writeup() {
           into a reusable review checklist, restyled the app as a ledger, and added a cover page and a four-step tour.</li>
         <li>The tour's highlight drifted after scrolling. I only saw it by clicking through in a browser; tracking the
           target every frame fixed it.</li>
-        <li>My first deck read like a report. I rewrote it around sourced figures and a stated impact model.</li>
+        <li>With the live model, one explanation told users to change their books to match a vendor's wrong tax head, which is
+          bad tax advice. Now the rules decide every next step and the AI may only word it.</li>
         <li>Cut for time: IMS write-back, credit-note netting, multi-GSTIN upload. The notice threshold is a setting, to be
           validated with a tax expert.</li>
       </ul>

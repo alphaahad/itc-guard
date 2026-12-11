@@ -1,6 +1,6 @@
 import type { ResultRow } from './types';
 import type { VendorRisk } from './risk';
-import { fallbackEmail, fallbackExplain, IMS_SUGGESTION, type Explanation } from './fallback';
+import { fallbackEmail, fallbackExplain, IMS_SUGGESTION, TEMPLATES, type Explanation } from './fallback';
 
 async function post(body: object) {
   const r = await fetch('/api/explain', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
@@ -14,7 +14,7 @@ export async function explainRows(rows: ResultRow[]): Promise<{ map: Record<stri
   try {
     const items = rows.map((r) => ({
       id: r.id, bucket: r.bucket, facts: r.facts, itc_at_risk: Math.round(r.itcAtRisk),
-      ims: IMS_SUGGESTION[r.bucket], vendor: (r.book ?? r.portal)?.vendorName ?? '',
+      ims: IMS_SUGGESTION[r.bucket], action_hint: TEMPLATES[r.bucket].action, vendor: (r.book ?? r.portal)?.vendorName ?? '',
     }));
     const { items: out } = await post({ mode: 'explain', items });
     for (const o of out ?? []) if (map[o.id]) map[o.id] = { ...map[o.id], reason: o.reason, action: o.action, priority: o.priority, source: 'ai' };

@@ -106,7 +106,7 @@ itcavl=N, GSTIN typo, invoice-number formatting, only-in-2B."`}</pre>
           <h3 style={{ marginTop: 0 }}>Stack</h3>
           <ul>
             <li><strong>Claude Code</strong> built the rules engine, 8 tests, UI and deploy setup from the plan</li>
-            <li><strong>Gemini 2.5 Flash</strong> in the product: JSON-schema output, temperature 0.2</li>
+            <li><strong>Gemini 3.5 Flash-Lite</strong> in the product (fast, and the task is rewording facts), falling back to other Flash models if busy: JSON-schema output, temperature 0.2</li>
             <li><strong>React + TypeScript + Vite</strong>, <strong>Vitest</strong>, <strong>Vercel</strong> (the API key stays on the server)</li>
           </ul>
           <h3>Guardrails</h3>
@@ -114,7 +114,7 @@ itcavl=N, GSTIN typo, invoice-number formatting, only-in-2B."`}</pre>
             <li>The model sees only the facts the engine found, never the raw ledger</li>
             <li>Output must match a schema. Unknown invoice IDs are dropped</li>
             <li>If AI fails, rule-based text appears and the work never blocks</li>
-            <li>Accept, Pending or Reject in IMS is decided by rules, not the model</li>
+            <li>The next step and the IMS action (Accept, Pending, Reject) come from tax rules; the model may only word them. Added after a live test where it gave wrong tax-head advice</li>
           </ul>
         </div>
         <div>

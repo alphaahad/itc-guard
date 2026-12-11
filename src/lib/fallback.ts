@@ -24,11 +24,11 @@ export const IMS_SUGGESTION: Record<Bucket, ImsAction> = {
   only_in_2b: 'Pending',
 };
 
-const TEMPLATES: Record<Bucket, { reason: string; action: string }> = {
+export const TEMPLATES: Record<Bucket, { reason: string; action: string }> = {
   matched: { reason: 'Books and GSTR-2B agree.', action: 'Claim in GSTR-3B.' },
-  date_mismatch: { reason: 'Same invoice and amount; only the date was recorded differently.', action: 'Claim. Correct the date in books for audit trail.' },
+  date_mismatch: { reason: 'Same invoice and amount; only the date was recorded differently.', action: 'Claim it. Correct the date in your books so the audit trail matches.' },
   probable: { reason: 'Looks like the same invoice, but a GSTIN or invoice number was typed differently.', action: 'Verify against the physical invoice, fix the books, then claim.' },
-  value_mismatch: { reason: 'The vendor reported a different amount than you booked.', action: 'Claim the lower 2B amount now; ask vendor for a credit/debit note or amendment for the rest.' },
+  value_mismatch: { reason: 'The vendor reported a different amount than you booked.', action: 'Claim no more than the 2B amount now; ask the vendor to amend GSTR-1 or issue a debit/credit note, and correct your books if they are wrong.' },
   tax_head_mismatch: { reason: 'Vendor charged IGST where you expected CGST+SGST (or the reverse); place of supply may be wrong.', action: 'Hold the credit; ask the vendor to amend in GSTR-1. Wrong-head tax is not adjustable by you.' },
   itc_blocked: { reason: 'GSTR-2B itself marks this credit as not available (e.g. place-of-supply rule).', action: 'Do not claim. Check whether the vendor should have billed a different state registration.' },
   missing_in_2b: { reason: 'Vendor has not filed this invoice in GSTR-1, so the credit is not in your 2B.', action: 'Defer the credit; chase the vendor to file before the 3B due date. Consider holding payment.' },

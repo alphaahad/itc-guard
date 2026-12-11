@@ -20,14 +20,16 @@ function compare(book: Doc, portal: Doc, normalised: boolean): ResultRow {
   const bookInter = book.igst > 0, portalInter = portal.igst > 0;
   if (bookInter !== portalInter && within(tax(book), tax(portal))) {
     facts.push(`Books record ${bookInter ? 'IGST' : 'CGST+SGST'} but vendor reported ${portalInter ? 'IGST' : 'CGST+SGST'} (place-of-supply difference).`);
-    facts.push(`Tax amount agrees (${fmt(tax(book))}); credit must be taken under the head shown in 2B.`);
+    facts.push(`Tax amount agrees (${fmt(tax(book))}), but the vendor likely used the wrong place of supply; the vendor must correct it (credit note and fresh invoice, or amendment).`);
     return { id, bucket: 'tax_head_mismatch', book, portal, itcAtRisk: round2(tax(book)), facts };
   }
 
   if (!within(book.taxable, portal.taxable) || !within(tax(book), tax(portal))) {
     const diff = round2(tax(book) - tax(portal));
     facts.push(`Taxable value: books ${fmt(book.taxable)}, vendor ${fmt(portal.taxable)}.`);
-    facts.push(`Tax: books ${fmt(tax(book))}, vendor ${fmt(tax(portal))} (difference ${fmt(diff)}).`);
+    facts.push(diff > 0
+      ? `Tax: books ${fmt(tax(book))}, vendor ${fmt(tax(portal))}; books claim ${fmt(diff)} more than 2B supports.`
+      : `Tax: books ${fmt(tax(book))}, vendor ${fmt(tax(portal))}; vendor reported ${fmt(-diff)} more than your books, so nothing is at risk but the invoice should be checked.`);
     return { id, bucket: 'value_mismatch', book, portal, itcAtRisk: Math.max(0, diff), facts };
   }
 

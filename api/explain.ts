@@ -2,8 +2,10 @@
 // rules engine and turns them into plain-English reasons, next actions and vendor emails.
 
 const env: Record<string, string | undefined> = typeof process !== 'undefined' ? process.env : {};
-const MODEL = env.GEMINI_MODEL || 'gemini-2.5-flash';
-const URL = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`;
+// First model that answers wins; the rest cover "high demand" (503) or retired models (404).
+const MODELS = (env.GEMINI_MODEL || 'gemini-3.5-flash-lite,gemini-flash-lite-latest,gemini-3.5-flash').split(',').map((m) => m.trim());
+let MODEL = MODELS[0];
+const endpoint = (m: string) => `https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`;
 
 export const EXPLAIN_SYSTEM = `You are a GST reconciliation assistant for an Indian company's accounts-payable team.
 You receive mismatches between the purchase register (books) and GSTR-2B, already classified by a rules engine.
@@ -11,7 +13,7 @@ Rules:
 - Use ONLY the facts given. Never invent amounts, dates, GSTINs, sections or notifications.
 - Never recompute tax. Quote rupee figures exactly as given.
 - "reason": 1-2 sentences a junior accountant understands, saying what went wrong and why it matters for ITC.
-- "action": one concrete next step before the GSTR-3B due date (who does what).
+- "action": restate the given action_hint as one concrete step (who does what, before the GSTR-3B due date). The action_hint is decided by tax rules: never contradict it, weaken it or add legal claims beyond it.
 - "priority": high if itc_at_risk >= 100000, medium if > 0, else low.
 - Keep the suggested IMS action you are given; do not change it.
 Return JSON only.`;
@@ -21,27 +23,35 @@ Use ONLY the invoices and facts provided. Ask the vendor to file or amend in GST
 No threats, no legal citations, no invented numbers. Max 140 words. Plain text with a Subject line first.
 Tone: {tone}.`;
 
-interface ExplainItem { id: string; bucket: string; facts: string[]; itc_at_risk: number; ims: string; vendor: string }
+interface ExplainItem { id: string; bucket: string; facts: string[]; itc_at_risk: number; ims: string; action_hint: string; vendor: string }
 
 async function gemini(system: string, user: string, schema?: object): Promise<string> {
   const key = env.GEMINI_API_KEY;
   if (!key) throw new Error('NO_KEY');
-  const res = await fetch(URL, {
-    method: 'POST',
-    headers: { 'content-type': 'application/json', 'x-goog-api-key': key },
-    body: JSON.stringify({
-      systemInstruction: { parts: [{ text: system }] },
-      contents: [{ role: 'user', parts: [{ text: user }] }],
-      generationConfig: {
-        temperature: 0.2,
-        thinkingConfig: { thinkingBudget: 0 },
-        ...(schema ? { responseMimeType: 'application/json', responseSchema: schema } : {}),
-      },
-    }),
-  });
-  if (!res.ok) throw new Error(`GEMINI_${res.status}`);
-  const j = await res.json();
-  return j?.candidates?.[0]?.content?.parts?.map((p: { text?: string }) => p.text ?? '').join('') ?? '';
+  let lastErr = 'GEMINI_UNKNOWN';
+  for (const m of MODELS) {
+    let res: Response;
+    try {
+      res = await fetch(endpoint(m), {
+      signal: AbortSignal.timeout(20000),
+      method: 'POST',
+      headers: { 'content-type': 'application/json', 'x-goog-api-key': key },
+      body: JSON.stringify({
+        systemInstruction: { parts: [{ text: system }] },
+        contents: [{ role: 'user', parts: [{ text: user }] }],
+        generationConfig: {
+          temperature: 0.2,
+          ...(schema ? { responseMimeType: 'application/json', responseSchema: schema } : {}),
+        },
+      }),
+    });
+    } catch { lastErr = 'GEMINI_TIMEOUT'; continue; }
+    if (!res.ok) { lastErr = `GEMINI_${res.status}`; if ([404, 429, 500, 503].includes(res.status)) continue; break; }
+    const j = await res.json();
+    MODEL = m;
+    return j?.candidates?.[0]?.content?.parts?.map((p: { text?: string }) => p.text ?? '').join('') ?? '';
+  }
+  throw new Error(lastErr);
 }
 
 const EXPLAIN_SCHEMA = {
