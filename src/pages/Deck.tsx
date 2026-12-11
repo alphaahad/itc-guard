@@ -4,8 +4,8 @@ import { EXPLAIN_SYSTEM, EMAIL_SYSTEM } from '../../api/explain';
 const Bar = ({ label, v, max, tone }: { label: string; v: number; max: number; tone?: string }) => (
   <div style={{ display: 'grid', gridTemplateColumns: '150px 1fr 60px', gap: 8, alignItems: 'center', fontSize: 12, margin: '4px 0' }}>
     <span>{label}</span>
-    <span style={{ background: 'var(--panel)', border: '1px solid var(--line)', height: 12, borderRadius: 3 }}>
-      <span style={{ display: 'block', height: '100%', width: `${(v / max) * 100}%`, background: tone ?? 'var(--accent)', borderRadius: 3 }} />
+    <span style={{ background: 'var(--tint)', height: 10, borderRadius: 2 }}>
+      <span style={{ display: 'block', height: '100%', width: `${(v / max) * 100}%`, background: tone ?? 'var(--ink)', borderRadius: 2 }} />
     </span>
     <span style={{ textAlign: 'right' }}>{v}</span>
   </div>
@@ -16,9 +16,9 @@ const slides: { title: string; body: ReactNode }[] = [
     title: 'Problem & user need',
     body: (
       <>
-        <p><strong>Every month, finance teams file GSTR-3B without knowing how much of the input tax credit (ITC) they claim is actually backed by GSTR-2B.</strong>
+        <p><strong>Every month, finance teams file GSTR-3B without knowing how much of the input tax credit (ITC) they claim is actually backed by GSTR-2B.</strong>{' '}
           Mismatches surface later as DRC-01C intimations, interest, or blocked working capital.</p>
-        <div className="grid2">
+        <div className="split">
           <div>
             <h3>Primary user</h3>
             <ul>
@@ -34,7 +34,7 @@ const slides: { title: string; body: ReactNode }[] = [
           </div>
           <div>
             <h3>Opportunity map (10 ideas → 1 pick)</h3>
-            <table>
+            <table className="grid">
               <tbody>
                 <tr><td><strong>Pre-3B ITC check (picked)</strong></td><td>hard deadline, ₹ visible, notice risk</td></tr>
                 <tr><td>2B reconciliation copilot</td><td>folded into the pick</td></tr>
@@ -58,7 +58,7 @@ const slides: { title: string; body: ReactNode }[] = [
     title: 'AI prompts & tools (1/2): discovery and design',
     body: (
       <>
-        <table>
+        <table className="grid">
           <thead><tr><th>Step</th><th>Tool</th><th>What it produced</th><th>Time</th></tr></thead>
           <tbody>
             <tr><td>Problem discovery & use-case bank</td><td>Claude (chat)</td><td>10 candidate features across enterprise GST, BFSI and payroll data; scoring; pick</td><td>~15 min</td></tr>
@@ -89,7 +89,7 @@ GSTIN typo, invoice-number formatting, invoices only in 2B."`}</pre>
   {
     title: 'AI prompts & tools (2/2): build and in-product AI',
     body: (
-      <div className="grid2">
+      <div className="split">
         <div>
           <h3>Build stack</h3>
           <ul>
@@ -120,8 +120,8 @@ GSTIN typo, invoice-number formatting, invoices only in 2B."`}</pre>
     body: (
       <>
         <p>Live at <a href="/?demo">this site's home page</a> (loads the synthetic sample). Source code is linked in the write-up.</p>
-        <iframe src="/?demo" title="Live prototype" className="noprint" style={{ width: '100%', height: 300, border: '1px solid var(--line)', borderRadius: 6, marginBottom: 8 }} />
-        <div className="grid2">
+        <iframe src="/?demo" title="Live prototype" className="noprint" style={{ width: '100%', height: 300, border: '1px solid var(--rule)', borderRadius: 3, marginBottom: 8 }} />
+        <div className="split">
           <div>
             <h3>What works</h3>
             <ul>
@@ -135,7 +135,7 @@ GSTIN typo, invoice-number formatting, invoices only in 2B."`}</pre>
           </div>
           <div>
             <h3>Sample run (synthetic data, Nov 2026)</h3>
-            <table>
+            <table className="grid">
               <tbody>
                 <tr><td>Invoices (books / 2B)</td><td className="num">60 / 57</td></tr>
                 <tr><td>ITC in books</td><td className="num">₹81.27 L</td></tr>
@@ -153,7 +153,7 @@ GSTIN typo, invoice-number formatting, invoices only in 2B."`}</pre>
   {
     title: 'OKRs & dashboard',
     body: (
-      <div className="grid2">
+      <div className="split">
         <div>
           <h3>Objective: no surprise ITC loss at filing time</h3>
           <ul>
@@ -169,20 +169,22 @@ GSTIN typo, invoice-number formatting, invoices only in 2B."`}</pre>
             <li>AI fallback rate &lt; 2%; p95 explain latency &lt; 6s</li>
           </ul>
         </div>
-        <div className="panel">
-          <strong>Mock dashboard: Nov cycle (illustrative)</strong>
-          <div className="cards" style={{ marginTop: 8 }}>
-            <div className="card"><div className="k">Resolved before 20th</div><div className="v low">74%</div></div>
-            <div className="card"><div className="k">ITC recovered</div><div className="v">₹3.2 Cr</div></div>
-            <div className="card"><div className="k">Explanations 👍</div><div className="v">91%</div></div>
-          </div>
-          <div className="small muted">Exceptions by type</div>
-          <Bar label="Missing in 2B" v={412} max={412} tone="var(--high)" />
-          <Bar label="Value mismatch" v={188} max={412} tone="var(--med)" />
-          <Bar label="Probable match" v={133} max={412} />
-          <Bar label="Tax head mismatch" v={61} max={412} />
-          <Bar label="In 2B, not in books" v={97} max={412} tone="var(--low)" />
-          <div className="small muted" style={{ marginTop: 8 }}>Vendor email reply rate: friendly 38% vs firm 46% (A/B)</div>
+        <div>
+          <h3>Mock dashboard, November cycle (illustrative numbers)</h3>
+          <table className="ledger">
+            <tbody>
+              <tr><td>Exceptions resolved before the 20th</td><td className="green">74%</td></tr>
+              <tr><td>ITC recovered after vendor follow-up</td><td>₹3.2 Cr</td></tr>
+              <tr><td>AI explanations rated correct</td><td>91%</td></tr>
+              <tr><td>Vendor reply rate, friendly vs firm email</td><td>38% vs 46%</td></tr>
+            </tbody>
+          </table>
+          <h3>Exceptions by type</h3>
+          <Bar label="Missing in 2B" v={412} max={412} tone="var(--red)" />
+          <Bar label="Value mismatch" v={188} max={412} tone="var(--amber)" />
+          <Bar label="Probable match" v={133} max={412} tone="var(--ink-2)" />
+          <Bar label="Tax head mismatch" v={61} max={412} tone="var(--ink-2)" />
+          <Bar label="In 2B, not in books" v={97} max={412} tone="var(--green)" />
         </div>
       </div>
     ),
@@ -190,7 +192,7 @@ GSTIN typo, invoice-number formatting, invoices only in 2B."`}</pre>
   {
     title: 'Roll-out plan & AI feedback loop',
     body: (
-      <div className="grid2">
+      <div className="split">
         <div>
           <h3>Roll-out</h3>
           <ul>
@@ -203,17 +205,17 @@ GSTIN typo, invoice-number formatting, invoices only in 2B."`}</pre>
         </div>
         <div>
           <h3>Continuous AI-driven A/B tests</h3>
-          <table>
+          <table className="grid">
             <thead><tr><th>Variable</th><th>Variants (AI-generated)</th><th>Metric</th></tr></thead>
             <tbody>
               <tr><td>Vendor email tone</td><td>friendly / firm / bilingual</td><td>Vendor amends within 5 days</td></tr>
-              <tr><td>Explanation style</td><td>short / step-by-step</td><td>Time to resolve; 👍 rate</td></tr>
+              <tr><td>Explanation style</td><td>short / step-by-step</td><td>Time to resolve; rated-correct rate</td></tr>
               <tr><td>Nudge timing</td><td>day 12 vs day 16</td><td>% resolved before 20th</td></tr>
               <tr><td>Summary framing</td><td>₹ at risk vs notice risk first</td><td>Click-through to exceptions</td></tr>
             </tbody>
           </table>
           <h3>Loop</h3>
-          <p>👎 + user correction → weekly prompt review → new prompt variant → shadow run on last cycle's data → A/B → winner promoted. LLM writes variants; humans approve.</p>
+          <p>Thumbs-down plus the user's correction → weekly prompt review → new prompt variant → shadow run on last cycle's data → A/B → winner promoted. LLM writes variants; humans approve.</p>
         </div>
       </div>
     ),
@@ -234,7 +236,7 @@ export default function Deck() {
 
   const render = (s: (typeof slides)[number], n: number) => (
     <section className="slide" key={n}>
-      <div className="kicker">ITC Guard · {n + 1} / {slides.length}</div>
+      <div className="folio">ITC Guard, slide {n + 1} of {slides.length}</div>
       <h2>{s.title}</h2>
       {s.body}
     </section>
@@ -251,7 +253,7 @@ export default function Deck() {
           {i + 1} / {slides.length}
           <button onClick={() => setI(Math.min(slides.length - 1, i + 1))} disabled={i === slides.length - 1}>Next</button>
         </span>
-        <span><a href="/deck?all">All slides / print</a> · <a href="/writeup">Write-up →</a></span>
+        <span><a href="/deck?all">All slides, for printing</a>, <a href="/writeup">write-up</a></span>
       </div>
     </div>
   );

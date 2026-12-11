@@ -20,30 +20,37 @@ export function ExceptionTable({ rows, counts, expl, onExplain, explaining, aiSt
     .sort((a, b) => b.itcAtRisk - a.itcAtRisk);
 
   return (
-    <div className="panel">
-      <div className="row" style={{ justifyContent: 'space-between', marginBottom: 10 }}>
-        <strong>Mismatches, explained</strong>
+    <section className="block">
+      <div className="row between">
+        <div>
+          <h2>What doesn't match, and what to do about it</h2>
+          <p className="lede" style={{ marginBottom: 0 }}>
+            Sorted by rupees at risk. The rules engine finds each problem; AI rewrites it in plain English and suggests the next step.
+          </p>
+        </div>
         <div className="row">
-          {aiState === 'ai' && <span className="small low">Explanations by AI (from rule-engine facts)</span>}
-          {aiState === 'rules' && <span className="small medium">AI unavailable, showing rule-based explanations</span>}
+          {aiState === 'ai' && <span className="small green">Explained by AI</span>}
+          {aiState === 'rules' && <span className="small amber">AI unavailable, showing rule-based text</span>}
           <button className="primary" onClick={onExplain} disabled={explaining}>{explaining ? 'Explaining…' : 'Explain with AI'}</button>
         </div>
       </div>
-      <div className="tabs">
-        <button className={tab === 'exceptions' ? 'on' : ''} onClick={() => setTab('exceptions')}>All exceptions ({rows.length - counts.matched})</button>
+
+      <div className="filters">
+        <button className={tab === 'exceptions' ? 'on' : ''} onClick={() => setTab('exceptions')}>Needs attention<span className="count">{rows.length - counts.matched}</span></button>
         {ORDER.filter((b) => counts[b] > 0).map((b) => (
-          <button key={b} className={tab === b ? 'on' : ''} onClick={() => setTab(b)}>{BUCKET_LABEL[b]} ({counts[b]})</button>
+          <button key={b} className={tab === b ? 'on' : ''} onClick={() => setTab(b)}>{BUCKET_LABEL[b]}<span className="count">{counts[b]}</span></button>
         ))}
       </div>
+
       <div style={{ overflowX: 'auto' }}>
-        <table>
+        <table className="grid">
           <thead>
             <tr>
-              <th>Vendor / invoice</th>
-              <th>Status</th>
-              <th className="num">ITC at risk</th>
-              <th style={{ width: '42%' }}>Why, and what to do</th>
-              <th>IMS</th>
+              <th style={{ width: '22%' }}>Vendor and invoice</th>
+              <th style={{ width: '15%' }}>Status</th>
+              <th className="num" style={{ width: '11%' }}>ITC at risk</th>
+              <th>Why, and the next step</th>
+              <th style={{ width: '8%' }}>IMS</th>
             </tr>
           </thead>
           <tbody>
@@ -54,18 +61,17 @@ export function ExceptionTable({ rows, counts, expl, onExplain, explaining, aiSt
                 <tr key={r.id}>
                   <td>
                     <div>{d.vendorName}</div>
-                    <div className="small muted">{d.invoiceNo} · {d.date}</div>
-                    <div className="small muted" style={{ fontFamily: 'var(--mono)' }}>{d.gstin}</div>
+                    <div className="small faint">{d.invoiceNo}, {d.date}</div>
+                    <div className="mono faint">{d.gstin}</div>
                   </td>
-                  <td><span className="tag">{BUCKET_LABEL[r.bucket]}</span>{r.normalisedMatch && <div className="small muted">format normalised</div>}</td>
-                  <td className={`num ${e?.priority ?? ''}`}>{r.itcAtRisk ? inr(r.itcAtRisk) : '—'}</td>
-                  <td>
+                  <td><span className={`status ${e?.priority ?? ''}`}>{BUCKET_LABEL[r.bucket]}</span>{r.normalisedMatch && <div className="small faint">number format differed</div>}</td>
+                  <td className={`num ${r.itcAtRisk ? '' : 'faint'}`}>{r.itcAtRisk ? inr(r.itcAtRisk) : '—'}</td>
+                  <td key={e?.source}>
                     {e ? (
-                      <>
+                      <div className="fade-in">
                         <div>{e.reason}</div>
-                        <div style={{ marginTop: 4 }}><strong>Next:</strong> {e.action}</div>
-                        <div className="small muted">{e.source === 'ai' ? 'AI' : 'Rules'}</div>
-                      </>
+                        <div style={{ marginTop: 4 }} className="muted">→ {e.action}</div>
+                      </div>
                     ) : (
                       <div className="small">{r.facts.join(' ')}</div>
                     )}
@@ -74,10 +80,10 @@ export function ExceptionTable({ rows, counts, expl, onExplain, explaining, aiSt
                 </tr>
               );
             })}
-            {shown.length === 0 && <tr><td colSpan={5} className="muted">Nothing here.</td></tr>}
+            {shown.length === 0 && <tr><td colSpan={5} className="faint">Nothing here.</td></tr>}
           </tbody>
         </table>
       </div>
-    </div>
+    </section>
   );
 }

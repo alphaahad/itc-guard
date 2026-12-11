@@ -6,7 +6,7 @@ import { summarise } from '../lib/risk';
 import { applyBfsi } from '../lib/bfsi';
 import { fallbackExplain, type Explanation } from '../lib/fallback';
 import { explainRows } from '../lib/ai';
-import { Card, Header, lakh } from '../components/ui';
+import { Masthead, lakh } from '../components/ui';
 import { ExceptionTable } from '../components/ExceptionTable';
 import { VendorPanel } from '../components/VendorPanel';
 import { BfsiPanel } from '../components/BfsiPanel';
@@ -64,46 +64,68 @@ export default function Tool() {
     setExpl(map); setAiState(usedAi ? 'ai' : 'rules'); setExplaining(false);
   };
 
+  const needAction = s ? exceptions.length - (s.counts.only_in_2b + s.counts.date_mismatch) : 0;
+
   return (
     <div className="wrap">
-      <Header />
+      <Masthead page="tool" />
 
-      <div className="panel">
-        <div className="row" style={{ justifyContent: 'space-between' }}>
-          <div>
-            <strong>1. Load data</strong>
-            <div className="small muted">Purchase register (CSV) + GSTR-2B (JSON as downloaded from the GST portal). Files stay in your browser.</div>
+      {!data && (
+        <section className="block">
+          <h2>Start with two files</h2>
+          <p className="lede">
+            Your purchase register as CSV, and GSTR-2B as the JSON you download from the GST portal.
+            Files are read in your browser; only the mismatch facts are sent to the AI for wording.
+          </p>
+          <div className="row" style={{ gap: 24 }}>
+            <button className="primary" onClick={loadSample}>Try it with sample data</button>
+            <span className="faint small">or</span>
+            <label>Register CSV <input type="file" accept=".csv" onChange={(e) => setRegFile(e.target.files?.[0] ?? null)} /></label>
+            <label>GSTR-2B JSON <input type="file" accept=".json" onChange={(e) => setB2bFile(e.target.files?.[0] ?? null)} /></label>
+            <button onClick={loadFiles} disabled={!regFile || !b2bFile}>Reconcile</button>
           </div>
-          <button className="primary" onClick={loadSample}>Use sample data</button>
-        </div>
-        <div className="row small" style={{ marginTop: 10 }}>
-          <label>Purchase register CSV <input type="file" accept=".csv" onChange={(e) => setRegFile(e.target.files?.[0] ?? null)} /></label>
-          <label>GSTR-2B JSON <input type="file" accept=".json" onChange={(e) => setB2bFile(e.target.files?.[0] ?? null)} /></label>
-          <button onClick={loadFiles} disabled={!regFile || !b2bFile}>Reconcile my files</button>
-          <a href="/sample/purchase-register.csv" download>sample CSV</a>
-          <a href="/sample/gstr2b.json" download>sample 2B</a>
-        </div>
-        {err && <div className="high small" style={{ marginTop: 8 }}>{err}</div>}
-      </div>
+          <p className="small faint" style={{ marginTop: 12 }}>
+            File formats: <a href="/sample/purchase-register.csv" download>sample register</a>, <a href="/sample/gstr2b.json" download>sample GSTR-2B</a>. All sample data is made up.
+          </p>
+          {err && <p className="small red">{err}</p>}
+        </section>
+      )}
 
       {data && s && (
         <>
-          <div className="row small muted" style={{ marginBottom: 10, justifyContent: 'space-between' }}>
-            <span>{data.source} · Return period {periodLabel(data.period)} · GSTIN {data.gstin} · {data.books.length} invoices in books, {data.portal.length} in 2B</span>
-            <span className="row">
-              <label><input type="checkbox" checked={bfsi} onChange={(e) => setBfsi(e.target.checked)} /> Bank / NBFC mode</label>
-              <label>Notice threshold ₹ <input type="number" step={50000} value={threshold} onChange={(e) => setThreshold(+e.target.value || 0)} style={{ width: 110 }} /></label>
-            </span>
-          </div>
+          <section className="block statement fade-in">
+            <div>
+              <p className="headline">
+                You can safely claim <strong>{lakh(s.safeItc)}</strong> of the {lakh(s.bookItc)} ITC in your books.{' '}
+                <span className="risk">{lakh(s.atRisk)} is at risk</span> across {needAction} invoices.
+              </p>
+              <p className="meta">
+                GSTR-3B for {periodLabel(data.period)} is due {nice(s.dueDate)}, {s.daysLeft >= 0 ? `${s.daysLeft} days from today` : `${-s.daysLeft} days ago`}.
+              </p>
+              <p className="meta small">
+                <span className="mono">{data.gstin}</span>. {data.source}: {data.books.length} invoices in books, {data.portal.length} in GSTR-2B.{' '}
+                <button className="link small" onClick={() => setData(null)}>Load other files</button>
+              </p>
+            </div>
+            <table className="ledger">
+              <tbody>
+                <tr><td>ITC as per purchase register</td><td>{lakh(s.bookItc)}</td></tr>
+                <tr><td>Backed by GSTR-2B, safe to claim</td><td className="green">{lakh(s.safeItc)}</td></tr>
+                <tr><td>Not supported by GSTR-2B<span className="note">missing, mismatched or blocked</span></td><td className="red">{lakh(s.atRisk)}</td></tr>
+                <tr><td>In GSTR-2B but not in your books<span className="note">possible credit you haven't booked</span></td><td>{lakh(s.unbooked)}</td></tr>
+                <tr className="total">
+                  <td>DRC-01C notice risk if you claim as per books<span className="note" style={{ fontWeight: 400 }}>excess over 2B: {lakh(s.excessIfClaimedAsBooks)}</span></td>
+                  <td className={s.drcRisk}>{s.drcRisk === 'high' ? 'High' : s.drcRisk === 'medium' ? 'Medium' : 'Low'}</td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
 
-          <div className="cards">
-            <Card k="GSTR-3B due" v={nice(s.dueDate)} sub={s.daysLeft >= 0 ? `${s.daysLeft} days left` : `${-s.daysLeft} days overdue`} tone={s.daysLeft <= 5 ? 'high' : undefined} />
-            <Card k="ITC in your books" v={lakh(s.bookItc)} />
-            <Card k="Safe to claim now" v={lakh(s.safeItc)} tone="low" sub="Backed by GSTR-2B" />
-            <Card k="ITC at risk" v={lakh(s.atRisk)} tone="high" sub={`${exceptions.length - (s.counts.only_in_2b + s.counts.date_mismatch)} invoices need action`} />
-            <Card k="DRC-01C notice risk" v={s.drcRisk.toUpperCase()} tone={s.drcRisk} sub={`Claiming as per books exceeds 2B by ${lakh(s.excessIfClaimedAsBooks)}`} />
-            <Card k="In 2B, not in books" v={lakh(s.unbooked)} sub="Possible unclaimed ITC" />
-          </div>
+          <section className="block row small" style={{ gap: 24, paddingTop: 12, paddingBottom: 12 }}>
+            <label className="row" style={{ gap: 6 }}><input type="checkbox" checked={bfsi} onChange={(e) => setBfsi(e.target.checked)} /> We are a bank or NBFC (50% ITC option)</label>
+            <label className="row" style={{ gap: 6 }}>Notice threshold ₹ <input type="number" step={50000} value={threshold} onChange={(e) => setThreshold(+e.target.value || 0)} style={{ width: 120 }} /></label>
+            <span className="faint">The threshold is a setting, not a legal limit.</span>
+          </section>
 
           {bfsi && bfsiRes && <BfsiPanel r={bfsiRes} />}
 
@@ -111,11 +133,13 @@ export default function Tool() {
 
           <VendorPanel vendors={s.vendors} period={periodLabel(data.period)} due={nice(s.dueDate)} />
 
-          <p className="small muted">
-            How this works: a rules engine matches documents and computes every rupee (GSTIN checksum, invoice-number normalisation,
-            ₹1 / 0.5% tolerance, tax-head and date checks). The AI only turns those facts into plain-English reasons, next steps and
-            vendor emails, and never changes a number. The notice threshold is a setting, not legal advice.
-          </p>
+          <section className="block">
+            <p className="small muted" style={{ maxWidth: '75ch' }}>
+              How the numbers are made: a rules engine matches invoices (GSTIN checksum, invoice-number clean-up, ₹1 or 0.5% tolerance,
+              tax-head and date checks) and computes every rupee. The AI only rewrites those findings as reasons, next steps and emails.
+              It never changes a number.
+            </p>
+          </section>
         </>
       )}
     </div>

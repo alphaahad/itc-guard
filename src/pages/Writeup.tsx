@@ -1,9 +1,12 @@
 export const REPO_URL = 'https://github.com/alphaahad/itc-guard';
 
+import { Masthead } from '../components/ui';
+
 export default function Writeup() {
   return (
     <div className="writeup">
-      <p className="small"><a href="/">Prototype</a> · <a href="/deck">Deck</a>{REPO_URL && <> · <a href={REPO_URL}>Source code</a></>}</p>
+      <Masthead page="writeup" />
+      {REPO_URL && <p className="small">Source code: <a href={REPO_URL}>{REPO_URL.replace('https://', '')}</a></p>}
       <h1>ITC Guard: what worked, what failed, how AI cut the cycle</h1>
 
       <p>
