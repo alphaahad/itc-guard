@@ -18,8 +18,8 @@ export default function Writeup() {
       <h2>How AI cut the cycle</h2>
       <p>
         Discovery took minutes, not a week. I gave Claude the role and the brief and asked it
-        to <em>"generate new use cases thoroughly, including for banks, NBFCs and investment managers."</em> It returned ten
-        candidates, which I scored on deadline urgency, rupee impact and demo-ability. A second prompt, <em>"you decide the best
+        to <em>"generate new use cases thoroughly, including for banks, NBFCs and investment managers."</em> I scored its ten
+        candidates on deadline urgency, rupee impact and demo-ability. A second prompt, <em>"you decide the best
         feature, write a foolproof plan, then build,"</em> produced a file-by-file plan. Claude Code built the first working version (rules engine,
         8 tests, UI, Gemini function) in about an hour. One more prompt generated synthetic data that plants every mismatch
         type in a portal-shaped GSTR-2B file, so tests and demo hit real edge cases from the start.
@@ -31,8 +31,8 @@ export default function Writeup() {
           tolerances and every rupee. Gemini, called from a serverless function so the key never reaches the browser,
           sees only those facts and returns schema-checked JSON. That split makes AI acceptable in a tax workflow.</li>
         <li><strong>Always-on fallback.</strong> If the model fails, rule-based text appears and filing never blocks on AI.</li>
-        <li><strong>A bank/NBFC mode.</strong> The 50% ITC option and ISD split were cheap to add, and they change priorities:
-          for these customers a ₹1 mismatch costs ₹0.50.</li>
+        <li><strong>A bank/NBFC mode.</strong> The 50% ITC option and ISD split were cheap to add: for these
+          customers a ₹1 mismatch costs ₹0.50.</li>
       </ul>
 
       <h2>What failed</h2>
@@ -44,8 +44,7 @@ export default function Writeup() {
         <li><strong>A generic UI.</strong> A cold visitor had nowhere to start. I turned design references into a review
           checklist, restyled the app as a ledger, and added a cover page and guided tour.</li>
         <li>A day-counting bug put "days left" off by one; a seeded test caught it.</li>
-        <li>Cut for time: IMS write-back, credit-note netting, multi-GSTIN upload. The notice threshold is a setting, to be
-          validated with a tax expert.</li>
+        <li>Cut for time: IMS write-back, credit-note netting, multi-GSTIN upload.</li>
       </ul>
 
       <h2>Next: validating with users</h2>
@@ -57,8 +56,7 @@ export default function Writeup() {
       <h2>Team coordination</h2>
       <p>
         The PM owns the plan and the prompt log. A tax expert signs off the rule table, not the code. An engineer pairs with a
-        coding agent on the engine and tests, and a designer restyles through one CSS token file. The plan is the shared
-        contract; the prompt log is the audit trail.
+        coding agent on the engine and tests, and a designer restyles through one CSS token file. The prompt log is the audit trail.
       </p>
     </div>
   );
