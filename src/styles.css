@@ -115,3 +115,22 @@ pre.email { white-space: pre-wrap; font: 14px/1.6 var(--sans); background: #fff;
 .writeup { max-width: 700px; margin: 0 auto; padding: var(--s7) var(--s5) var(--s8); font-size: 16.5px; line-height: 1.7; }
 .writeup h1 { font-size: 30px; line-height: 1.2; margin: var(--s5) 0 var(--s5); }
 .writeup h2 { font-size: 18px; margin: var(--s6) 0 var(--s2); }
+
+/* Deck: pitch styling (same fonts and single red accent as the product) */
+.slide .big { font-size: 64px; line-height: 1; font-weight: 600; letter-spacing: -0.03em; margin: 0; }
+.slide .big.red { color: var(--red); }
+.slide .bigline { font-size: 22px; line-height: 1.35; font-weight: 500; letter-spacing: -0.01em; max-width: 30ch; margin: var(--s3) 0 0; }
+.figs { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s6); margin: var(--s5) 0; padding: var(--s4) 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.figs .n { font-size: 30px; font-weight: 600; letter-spacing: -0.02em; }
+.figs .t { font-size: 14px; color: var(--ink-2); margin-top: 2px; }
+@media (max-width: 860px) { .figs { grid-template-columns: 1fr; gap: var(--s4); } }
+.ba { display: grid; grid-template-columns: 1fr 1fr; border-top: 2px solid var(--rule-strong); }
+.ba > div { padding: var(--s4) var(--s5) var(--s4) 0; }
+.ba > div + div { padding-left: var(--s5); border-left: 1px solid var(--rule); }
+.ba h3 { margin-top: 0 !important; }
+.ba ol { padding-left: 18px; margin: 0; }
+.ba li { margin: 6px 0; }
+.ba .time { font-size: 36px; font-weight: 600; letter-spacing: -0.02em; margin: var(--s3) 0 0; }
+.src { font-size: 12px; color: var(--ink-3); margin-top: var(--s5); }
+.src a { color: var(--ink-3); }
+.quote { font-size: 20px; line-height: 1.45; border-left: 2px solid var(--ink); padding-left: var(--s4); margin: var(--s4) 0; max-width: 52ch; }
