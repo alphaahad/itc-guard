@@ -1,0 +1,58 @@
+/* Deliberately plain. All look-and-feel lives in these tokens so a restyle is a token swap. */
+:root {
+  --bg: #ffffff;
+  --fg: #1a1a1a;
+  --muted: #666;
+  --line: #ddd;
+  --panel: #f7f7f7;
+  --accent: #1f4fd1;
+  --high: #b42318;
+  --med: #b54708;
+  --low: #067647;
+  --radius: 6px;
+  --font: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --mono: ui-monospace, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 14px/1.5 var(--font); }
+a { color: var(--accent); }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 20px; }
+header.top { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid var(--line); padding-bottom: 10px; margin-bottom: 16px; gap: 12px; flex-wrap: wrap; }
+header.top h1 { font-size: 20px; margin: 0; }
+header.top nav a { margin-left: 14px; }
+.muted { color: var(--muted); }
+.small { font-size: 12px; }
+.row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; margin-bottom: 16px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-bottom: 16px; }
+.card { border: 1px solid var(--line); border-radius: var(--radius); padding: 12px; }
+.card .k { font-size: 12px; color: var(--muted); }
+.card .v { font-size: 20px; font-weight: 600; margin-top: 4px; }
+button, select, input[type=number] { font: inherit; padding: 6px 10px; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; cursor: pointer; }
+button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+button:disabled { opacity: .5; cursor: default; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { background: var(--panel); font-weight: 600; }
+td.num, th.num { text-align: right; white-space: nowrap; }
+.tag { display: inline-block; padding: 1px 7px; border-radius: 10px; font-size: 11px; border: 1px solid var(--line); white-space: nowrap; }
+.high { color: var(--high); } .medium { color: var(--med); } .low { color: var(--low); }
+.tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+.tabs button.on { border-color: var(--accent); color: var(--accent); font-weight: 600; }
+pre.email { white-space: pre-wrap; font-family: var(--font); background: #fff; border: 1px solid var(--line); padding: 12px; border-radius: var(--radius); }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 800px) { .grid2 { grid-template-columns: 1fr; } }
+
+/* Deck */
+.deck { min-height: 100vh; display: flex; flex-direction: column; }
+.slide { flex: 1; max-width: 1100px; width: 100%; margin: 0 auto; padding: 36px 40px; }
+.slide h2 { font-size: 28px; margin: 0 0 4px; }
+.slide h3 { font-size: 16px; margin: 18px 0 6px; }
+.slide .kicker { color: var(--accent); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
+.slide ul { margin: 6px 0; padding-left: 20px; }
+.slide li { margin: 3px 0; }
+.slide pre { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px; font: 12px/1.45 var(--mono); white-space: pre-wrap; }
+.deck-nav { display: flex; justify-content: space-between; align-items: center; padding: 10px 40px; border-top: 1px solid var(--line); }
+.print-all .slide { page-break-after: always; min-height: 100vh; }
+@media print { .deck-nav, .noprint { display: none !important; } }
+.writeup { max-width: 760px; margin: 0 auto; padding: 32px 20px; font-size: 15px; line-height: 1.65; }

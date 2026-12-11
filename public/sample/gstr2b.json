@@ -1,0 +1,1444 @@
+{
+  "chksum": "synthetic",
+  "data": {
+    "gstin": "27AABCZ4821K1Z2",
+    "rtnprd": "112026",
+    "version": "2.1",
+    "gendt": "14-12-2026",
+    "docdata": {
+      "b2b": [
+        {
+          "ctin": "27AAHFS1234B1ZN",
+          "trdnm": "Sahyadri Steel Traders",
+          "supfildt": "11-12-2026",
+          "supprd": "112026",
+          "inv": [
+            {
+              "inum": "INV/26-27/0100",
+              "typ": "R",
+              "dt": "16-11-2026",
+              "val": 1009136,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "rsn": "",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 855200,
+                  "igst": 0,
+                  "cgst": 76968,
+                  "sgst": 76968,
+                  "cess": 0
+                }
+              ]
+            },
+            {
+              "inum": "INV/26-27/0212",
+              "typ": "R",
+              "dt": "23-11-2026",
+              "val": 881342,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "rsn": "",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 746900,
+                  "igst": 0,
+                  "cgst": 67221,
+                  "sgst": 67221,
+                  "cess": 0
+                }
+              ]
+            },
+            {
+              "inum": "INV/26-27/0324",
+              "typ": "R",
+              "dt": "03-11-2026",
+              "val": 492296,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "rsn": "",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 417200,
+                  "igst": 0,
+                  "cgst": 37548,
+                  "sgst": 37548,
+                  "cess": 0
+                }
+              ]
+            },
+            {
+              "inum": "INV/26-27/0436",
+              "typ": "R",
+              "dt": "16-11-2026",
+              "val": 591180,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "rsn": "",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 501000,
+                  "igst": 0,
+                  "cgst": 45090,
+                  "sgst": 45090,
+                  "cess": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ctin": "27ABCFD5521M1ZC",
+          "trdnm": "Deccan Office Supplies",
+          "supfildt": "11-12-2026",
+          "supprd": "112026",
+          "inv": [
+            {
+              "inum": "INV/26-27/0107",
+              "typ": "R",
+              "dt": "21-11-2026",
+              "val": 1558662,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "rsn": "",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 1320900,
+                  "igst": 237762,
+                  "cgst": 0,
+                  "sgst": 0,
+                  "cess": 0
+                }
+              ]
+            },
+            {
+              "inum": "INV/26-27/0219",
+              "typ": "R",
+              "dt": "15-11-2026",
+              "val": 495482,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "rsn": "",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 419900,
+                  "igst": 0,
+                  "cgst": 37791,
+                  "sgst": 37791,
+                  "cess": 0
+                }
+              ]
+            },
+            {
+              "inum": "INV/26-27/0331",
+              "typ": "R",
+              "dt": "29-11-2026",
+              "val": 1534118,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "rsn": "",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 1300100,
+                  "igst": 0,
+                  "cgst": 117009,
+                  "sgst": 117009,
+                  "cess": 0
+                }
+              ]
+            },
+            {
+              "inum": "INV/26-27/0443",
+              "typ": "R",
+              "dt": "29-11-2026",
+              "val": 525100,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "rsn": "",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 445000,
+                  "igst": 0,
+                  "cgst": 40050,
+                  "sgst": 40050,
+                  "cess": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ctin": "29AADCL3349R1ZR",
+          "trdnm": "Lakeview IT Services",
+          "supfildt": "11-12-2026",
+          "supprd": "112026",
+          "inv": [
+            {
+              "inum": "INV/26-27/0121",
+              "typ": "R",
+              "dt": "05-11-2026",
+              "val": 908128,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "rsn": "",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 769600,
+                  "igst": 138528,
+                  "cgst": 0,
+                  "sgst": 0,
+                  "cess": 0
+                }
+              ]
+            },
+            {
+              "inum": "INV/26-27/0233",
+              "typ": "R",
+              "dt": "19-11-2026",
+              "val": 964296,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "rsn": "",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 817200,
+                  "igst": 147096,
+                  "cgst": 0,
+                  "sgst": 0,
+                  "cess": 0
+                }
+              ]
+            },
+            {
+              "inum": "INV/26-27/0345",
+              "typ": "R",
+              "dt": "13-11-2026",
+              "val": 413236,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "rsn": "",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 350200,
+                  "igst": 63036,
+                  "cgst": 0,
+                  "sgst": 0,
+                  "cess": 0
+                }
+              ]
+            },
+            {
+              "inum": "INV/26-27/0457",
+              "typ": "R",
+              "dt": "28-11-2026",
+              "val": 209922,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "rsn": "",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 177900,
+                  "igst": 32022,
+                  "cgst": 0,
+                  "sgst": 0,
+                  "cess": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ctin": "27AAECC8812P1Z5",
+          "trdnm": "Coastal Facility Mgmt",
+          "supfildt": "11-12-2026",
+          "supprd": "112026",
+          "inv": [
+            {
+              "inum": "INV/26-27/0128",
+              "typ": "R",
+              "dt": "07-11-2026",
+              "val": 115439.4,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "rsn": "",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 97830,
+                  "igst": 0,
+                  "cgst": 8804.7,
+                  "sgst": 8804.7,
+                  "cess": 0
+                }
+              ]
+            },
+            {
+              "inum": "INV/26-27/0240",
+              "typ": "R",
+              "dt": "25-11-2026",
+              "val": 1206904,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "N",
+              "rsn": "P",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 1022800,
+                  "igst": 0,
+                  "cgst": 92052,
+                  "sgst": 92052,
+                  "cess": 0
+                }
+              ]
+            },
+            {
+              "inum": "INV/26-27/0352",
+              "typ": "R",
+              "dt": "01-11-2026",
+              "val": 165790,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "rsn": "",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 140500,
+                  "igst": 0,
+                  "cgst": 12645,
+                  "sgst": 12645,
+                  "cess": 0
+                }
+              ]
+            },
+            {
+              "inum": "INV/26-27/0464",
+              "typ": "R",
+              "dt": "18-11-2026",
+              "val": 1013502,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "rsn": "",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 858900,
+                  "igst": 0,
+                  "cgst": 77301,
+                  "sgst": 77301,
+                  "cess": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ctin": "29AAKCB6621D1ZQ",
+          "trdnm": "Bluepeak Software",
+          "supfildt": "11-12-2026",
+          "supprd": "112026",
+          "inv": [
+            {
+              "inum": "INV-135",
+              "typ": "R",
+              "dt": "29-11-2026",
+              "val": 521914,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "rsn": "",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 442300,
+                  "igst": 79614,
+                  "cgst": 0,
+                  "sgst": 0,
+                  "cess": 0
+                }
+              ]
+            },
+            {
+              "inum": "INV/26-27/0247",
+              "typ": "R",
+              "dt": "07-11-2026",
+              "val": 1389922,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "rsn": "",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 1177900,
+                  "igst": 212022,
+                  "cgst": 0,
+                  "sgst": 0,
+                  "cess": 0
+                }
+              ]
+            },
+            {
+              "inum": "INV/26-27/0471",
+              "typ": "R",
+              "dt": "03-11-2026",
+              "val": 252992,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "rsn": "",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 214400,
+                  "igst": 38592,
+                  "cgst": 0,
+                  "sgst": 0,
+                  "cess": 0
+                }
+              ]
+            },
+            {
+              "inum": "BPS-2211",
+              "typ": "R",
+              "dt": "25-11-2026",
+              "val": 575840,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "rsn": "",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 488000,
+                  "igst": 87840,
+                  "cgst": 0,
+                  "sgst": 0,
+                  "cess": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ctin": "24ABHFI9915C1ZF",
+          "trdnm": "Indus Print House",
+          "supfildt": "11-12-2026",
+          "supprd": "112026",
+          "inv": [
+            {
+              "inum": "INV/26-27/0142",
+              "typ": "R",
+              "dt": "20-11-2026",
+              "val": 1220828,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "rsn": "",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 1034600,
+                  "igst": 186228,
+                  "cgst": 0,
+                  "sgst": 0,
+                  "cess": 0
+                }
+              ]
+            },
+            {
+              "inum": "inv 0254",
+              "typ": "R",
+              "dt": "13-11-2026",
+              "val": 1428154,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "rsn": "",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 1210300,
+                  "igst": 217854,
+                  "cgst": 0,
+                  "sgst": 0,
+                  "cess": 0
+                }
+              ]
+            },
+            {
+              "inum": "INV/26-27/0366",
+              "typ": "R",
+              "dt": "29-11-2026",
+              "val": 943882,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "rsn": "",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 799900,
+                  "igst": 143982,
+                  "cgst": 0,
+                  "sgst": 0,
+                  "cess": 0
+                }
+              ]
+            },
+            {
+              "inum": "INV/26-27/0478",
+              "typ": "R",
+              "dt": "20-11-2026",
+              "val": 1420602,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "rsn": "",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 1203900,
+                  "igst": 216702,
+                  "cgst": 0,
+                  "sgst": 0,
+                  "cess": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ctin": "33AAGCG4471J1ZJ",
+          "trdnm": "Greenline Power Systems",
+          "supfildt": "11-12-2026",
+          "supprd": "112026",
+          "inv": [
+            {
+              "inum": "INV/26-27/0156",
+              "typ": "R",
+              "dt": "27-11-2026",
+              "val": 219952,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "rsn": "",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 186400,
+                  "igst": 33552,
+                  "cgst": 0,
+                  "sgst": 0,
+                  "cess": 0
+                }
+              ]
+            },
+            {
+              "inum": "INV/26-27/0268",
+              "typ": "R",
+              "dt": "09-11-2026",
+              "val": 1445500,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "rsn": "",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 1225000,
+                  "igst": 220500,
+                  "cgst": 0,
+                  "sgst": 0,
+                  "cess": 0
+                }
+              ]
+            },
+            {
+              "inum": "INV/26-27/0380",
+              "typ": "R",
+              "dt": "19-11-2026",
+              "val": 633542,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "rsn": "",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 536900,
+                  "igst": 96642,
+                  "cgst": 0,
+                  "sgst": 0,
+                  "cess": 0
+                }
+              ]
+            },
+            {
+              "inum": "INV/26-27/0492",
+              "typ": "R",
+              "dt": "26-11-2026",
+              "val": 1110262,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "rsn": "",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 940900,
+                  "igst": 169362,
+                  "cgst": 0,
+                  "sgst": 0,
+                  "cess": 0
+                }
+              ]
+            },
+            {
+              "inum": "GPS/26-27/7712",
+              "typ": "R",
+              "dt": "09-11-2026",
+              "val": 115050,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "rsn": "",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 97500,
+                  "igst": 17550,
+                  "cgst": 0,
+                  "sgst": 0,
+                  "cess": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ctin": "27AAMFR5530L1ZR",
+          "trdnm": "Ridge Security Services",
+          "supfildt": "11-12-2026",
+          "supprd": "112026",
+          "inv": [
+            {
+              "inum": "INV/26-27/0163",
+              "typ": "R",
+              "dt": "25-11-2026",
+              "val": 1451164,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "rsn": "",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 1229800,
+                  "igst": 221364,
+                  "cgst": 0,
+                  "sgst": 0,
+                  "cess": 0
+                }
+              ]
+            },
+            {
+              "inum": "INV/26-27/0275",
+              "typ": "R",
+              "dt": "15-11-2026",
+              "val": 76228,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "rsn": "",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 64600,
+                  "igst": 0,
+                  "cgst": 5814,
+                  "sgst": 5814,
+                  "cess": 0
+                }
+              ]
+            },
+            {
+              "inum": "INV/26-27/0387",
+              "typ": "R",
+              "dt": "01-11-2026",
+              "val": 733842,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "rsn": "",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 621900,
+                  "igst": 0,
+                  "cgst": 55971,
+                  "sgst": 55971,
+                  "cess": 0
+                }
+              ]
+            },
+            {
+              "inum": "INV/26-27/0499",
+              "typ": "R",
+              "dt": "04-11-2026",
+              "val": 603806,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "rsn": "",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 511700,
+                  "igst": 0,
+                  "cgst": 46053,
+                  "sgst": 46053,
+                  "cess": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ctin": "07AAQFM1188N1ZK",
+          "trdnm": "Metro Courier Network",
+          "supfildt": "11-12-2026",
+          "supprd": "112026",
+          "inv": [
+            {
+              "inum": "INV/26-27/0170",
+              "typ": "R",
+              "dt": "09-11-2026",
+              "val": 792606,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "rsn": "",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 671700,
+                  "igst": 120906,
+                  "cgst": 0,
+                  "sgst": 0,
+                  "cess": 0
+                }
+              ]
+            },
+            {
+              "inum": "INV/26-27/0282",
+              "typ": "R",
+              "dt": "07-11-2026",
+              "val": 89562,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "rsn": "",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 75900,
+                  "igst": 13662,
+                  "cgst": 0,
+                  "sgst": 0,
+                  "cess": 0
+                }
+              ]
+            },
+            {
+              "inum": "INV/26-27/0394",
+              "typ": "R",
+              "dt": "13-11-2026",
+              "val": 1297882,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "rsn": "",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 1099900,
+                  "igst": 197982,
+                  "cgst": 0,
+                  "sgst": 0,
+                  "cess": 0
+                }
+              ]
+            },
+            {
+              "inum": "INV/26-27/0506",
+              "typ": "R",
+              "dt": "02-11-2026",
+              "val": 802282,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "rsn": "",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 679900,
+                  "igst": 122382,
+                  "cgst": 0,
+                  "sgst": 0,
+                  "cess": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ctin": "27ADXPS7719K1ZF",
+          "trdnm": "Sunrise Catering",
+          "supfildt": "11-12-2026",
+          "supprd": "112026",
+          "inv": [
+            {
+              "inum": "INV-26-27-0177",
+              "typ": "R",
+              "dt": "02-11-2026",
+              "val": 1437476,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "rsn": "",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 1218200,
+                  "igst": 0,
+                  "cgst": 109638,
+                  "sgst": 109638,
+                  "cess": 0
+                }
+              ]
+            },
+            {
+              "inum": "INV/26-27/0289",
+              "typ": "R",
+              "dt": "07-11-2026",
+              "val": 1595242,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "rsn": "",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 1351900,
+                  "igst": 0,
+                  "cgst": 121671,
+                  "sgst": 121671,
+                  "cess": 0
+                }
+              ]
+            },
+            {
+              "inum": "INV/26-27/0401",
+              "typ": "R",
+              "dt": "05-11-2026",
+              "val": 1417770,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "rsn": "",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 1201500,
+                  "igst": 0,
+                  "cgst": 108135,
+                  "sgst": 108135,
+                  "cess": 0
+                }
+              ]
+            },
+            {
+              "inum": "INV/26-27/0513",
+              "typ": "R",
+              "dt": "10-11-2026",
+              "val": 1541316,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "rsn": "",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 1306200,
+                  "igst": 0,
+                  "cgst": 117558,
+                  "sgst": 117558,
+                  "cess": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ctin": "27AARFP3307E1Z8",
+          "trdnm": "Pinnacle Audit Advisors",
+          "supfildt": "11-12-2026",
+          "supprd": "112026",
+          "inv": [
+            {
+              "inum": "INV/26-27/0184",
+              "typ": "R",
+              "dt": "28-11-2026",
+              "val": 1312750,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "rsn": "",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 1112500,
+                  "igst": 0,
+                  "cgst": 100125,
+                  "sgst": 100125,
+                  "cess": 0
+                }
+              ]
+            },
+            {
+              "inum": "INV/26-27/0296",
+              "typ": "R",
+              "dt": "18-11-2026",
+              "val": 584926,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "rsn": "",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 495700,
+                  "igst": 0,
+                  "cgst": 44613,
+                  "sgst": 44613,
+                  "cess": 0
+                }
+              ]
+            },
+            {
+              "inum": "INV/26-27/0408",
+              "typ": "R",
+              "dt": "16-11-2026",
+              "val": 1056583.8,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "rsn": "",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 895410,
+                  "igst": 0,
+                  "cgst": 80586.9,
+                  "sgst": 80586.9,
+                  "cess": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ctin": "29AAICV9043G1ZW",
+          "trdnm": "Vertex Cloud Hosting",
+          "supfildt": "11-12-2026",
+          "supprd": "112026",
+          "inv": [
+            {
+              "inum": "INV/26-27/0191",
+              "typ": "R",
+              "dt": "01-11-2026",
+              "val": 1377060,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "rsn": "",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 1167000,
+                  "igst": 210060,
+                  "cgst": 0,
+                  "sgst": 0,
+                  "cess": 0
+                }
+              ]
+            },
+            {
+              "inum": "INV/26-27/0303",
+              "typ": "R",
+              "dt": "17-11-2026",
+              "val": 1409354.24,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "rsn": "",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 1194368,
+                  "igst": 214986.24,
+                  "cgst": 0,
+                  "sgst": 0,
+                  "cess": 0
+                }
+              ]
+            },
+            {
+              "inum": "INV/26-27/0415",
+              "typ": "R",
+              "dt": "19-11-2026",
+              "val": 1309210,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "rsn": "",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 1109500,
+                  "igst": 199710,
+                  "cgst": 0,
+                  "sgst": 0,
+                  "cess": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ctin": "24AAKFH2286S1ZO",
+          "trdnm": "Harbor Furniture Works",
+          "supfildt": "11-12-2026",
+          "supprd": "112026",
+          "inv": [
+            {
+              "inum": "INV/26-27/0198",
+              "typ": "R",
+              "dt": "19-11-2026",
+              "val": 603924,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "rsn": "",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 511800,
+                  "igst": 92124,
+                  "cgst": 0,
+                  "sgst": 0,
+                  "cess": 0
+                }
+              ]
+            },
+            {
+              "inum": "INV/26-27/0310",
+              "typ": "R",
+              "dt": "18-11-2026",
+              "val": 1380246,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "rsn": "",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 1169700,
+                  "igst": 210546,
+                  "cgst": 0,
+                  "sgst": 0,
+                  "cess": 0
+                }
+              ]
+            },
+            {
+              "inum": "INV/26-27/0422",
+              "typ": "R",
+              "dt": "13-11-2026",
+              "val": 850544,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "rsn": "",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 720800,
+                  "igst": 129744,
+                  "cgst": 0,
+                  "sgst": 0,
+                  "cess": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ctin": "29AABCZ4821K1ZY",
+          "trdnm": "Own branch - Karnataka",
+          "supfildt": "11-12-2026",
+          "supprd": "112026",
+          "inv": [
+            {
+              "inum": "INV/26-27/0205",
+              "typ": "R",
+              "dt": "08-11-2026",
+              "val": 139712,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "rsn": "",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 118400,
+                  "igst": 21312,
+                  "cgst": 0,
+                  "sgst": 0,
+                  "cess": 0
+                }
+              ]
+            },
+            {
+              "inum": "INV/26-27/0317",
+              "typ": "R",
+              "dt": "03-11-2026",
+              "val": 1071440,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "rsn": "",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 908000,
+                  "igst": 163440,
+                  "cgst": 0,
+                  "sgst": 0,
+                  "cess": 0
+                }
+              ]
+            },
+            {
+              "inum": "INV/26-27/0429",
+              "typ": "R",
+              "dt": "01-11-2026",
+              "val": 434476,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "rsn": "",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 368200,
+                  "igst": 66276,
+                  "cgst": 0,
+                  "sgst": 0,
+                  "cess": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ctin": "07AAJFN7781Q1Z9",
+          "trdnm": "Northwind Logistics LLP",
+          "supfildt": "11-12-2026",
+          "supprd": "112026",
+          "inv": [
+            {
+              "inum": "INV/26-27/0226",
+              "typ": "R",
+              "dt": "17-11-2026",
+              "val": 46621.8,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "rsn": "",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 39510,
+                  "igst": 7111.8,
+                  "cgst": 0,
+                  "sgst": 0,
+                  "cess": 0
+                }
+              ]
+            },
+            {
+              "inum": "INV/26-27/0338",
+              "typ": "R",
+              "dt": "24-11-2026",
+              "val": 442264,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "rsn": "",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 374800,
+                  "igst": 67464,
+                  "cgst": 0,
+                  "sgst": 0,
+                  "cess": 0
+                }
+              ]
+            },
+            {
+              "inum": "INV/26-27/0450",
+              "typ": "R",
+              "dt": "18-11-2026",
+              "val": 1408330,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "rsn": "",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 1193500,
+                  "igst": 214830,
+                  "cgst": 0,
+                  "sgst": 0,
+                  "cess": 0
+                }
+              ]
+            },
+            {
+              "inum": "NWL/9981",
+              "typ": "R",
+              "dt": "17-11-2026",
+              "val": 250160,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "rsn": "",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 212000,
+                  "igst": 38160,
+                  "cgst": 0,
+                  "sgst": 0,
+                  "cess": 0
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
