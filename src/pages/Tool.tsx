@@ -49,7 +49,7 @@ export default function Tool() {
   const loadFiles = async () => {
     if (!regFile || !b2bFile) return;
     try { load(parseRegister(await regFile.text()), JSON.parse(await b2bFile.text()), `${regFile.name} + ${b2bFile.name}`); }
-    catch (e) { setErr('Could not read files: ' + (e as Error).message); }
+    catch (e) { const m = (e as Error).message; setErr('Could not read files: ' + (e instanceof SyntaxError || /JSON/.test(m) ? 'the GSTR-2B file is not valid JSON. Download it again from the GST portal (Returns → GSTR-2B → Download JSON).' : m)); }
   };
 
   useEffect(() => {
@@ -117,7 +117,7 @@ export default function Tool() {
                 <span className="risk">{lakh(s.atRisk)} is at risk</span> across {needAction} invoices.
               </p>
               <p className="meta">
-                GSTR-3B for {periodLabel(data.period)} is due {nice(s.dueDate)}, {s.daysLeft >= 0 ? `${s.daysLeft} days from today` : `${-s.daysLeft} days ago`}.
+                GSTR-3B for {periodLabel(data.period)} is due {nice(s.dueDate)}, {s.daysLeft === 0 ? 'today' : s.daysLeft === 1 ? 'tomorrow' : s.daysLeft > 1 ? `${s.daysLeft} days from today` : s.daysLeft === -1 ? 'yesterday' : `${-s.daysLeft} days ago`}.
               </p>
               <p className="meta small">
                 <span className="mono">{data.gstin}</span>. {data.source}: {data.books.length} invoices in books, {data.portal.length} in GSTR-2B.{' '}
@@ -141,7 +141,7 @@ export default function Tool() {
 
           <section className="block row small" style={{ gap: 24, paddingTop: 12, paddingBottom: 12 }}>
             <label className="row" data-tour="bfsi" style={{ gap: 6 }}><input type="checkbox" checked={bfsi} onChange={(e) => setBfsi(e.target.checked)} /> We are a bank or NBFC (50% ITC option)</label>
-            <label className="row" style={{ gap: 6 }}>Notice threshold ₹ <input type="number" step={50000} value={threshold} onChange={(e) => setThreshold(+e.target.value || 0)} style={{ width: 120 }} /></label>
+            <label className="row" style={{ gap: 6 }}>Notice threshold ₹ <input type="number" min={0} step={50000} value={threshold} onChange={(e) => setThreshold(Math.max(0, +e.target.value || 0))} style={{ width: 120 }} /></label>
             <span className="faint">The threshold is a setting, not a legal limit.</span>
           </section>
 

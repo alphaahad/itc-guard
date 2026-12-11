@@ -49,23 +49,26 @@ export function fallbackExplain(r: ResultRow, highValue = 100000): Explanation {
 
 const inr = (n: number) => '₹' + Math.round(n).toLocaleString('en-IN');
 
-export function fallbackEmail(v: VendorRisk, period: string, due: string): string {
+export function fallbackEmail(v: VendorRisk, period: string, due: string, tone: 'friendly' | 'firm' = 'friendly'): string {
+  const firm = tone === 'firm';
   const lines = v.rows.map((r) => {
     const d = r.book ?? r.portal!;
     return `- Invoice ${d.invoiceNo} dated ${d.date}: ${r.facts[0]}`;
   });
   return [
-    `Subject: GST: action needed on ${v.exceptions} invoice(s) before ${due}`,
+    firm ? `Subject: Required by ${due}: GST filing for ${v.exceptions} invoice(s)` : `Subject: GST: action needed on ${v.exceptions} invoice(s) before ${due}`,
     '',
-    `Dear ${v.name} team,`,
+    firm ? `${v.name} team,` : `Dear ${v.name} team,`,
     '',
     `While reconciling our GSTR-2B for period ${period}, we found the following invoices from your GSTIN ${v.gstin} need attention:`,
     '',
     ...lines,
     '',
-    `Input tax credit of about ${inr(v.atRisk)} depends on these. Could you please file or amend them in your GSTR-1/IFF before ${due}?`,
+    firm
+      ? `Input tax credit of ${inr(v.atRisk)} depends on these. Please file or amend them in your GSTR-1/IFF by ${due} and confirm by reply. We may hold the related payments until they appear in our GSTR-2B.`
+      : `Input tax credit of about ${inr(v.atRisk)} depends on these. Could you please file or amend them in your GSTR-1/IFF before ${due}?`,
     '',
-    'Thank you,',
+    firm ? 'Regards,' : 'Thank you,',
     'Accounts Payable',
   ].join('\n');
 }

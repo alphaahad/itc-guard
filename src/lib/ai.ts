@@ -30,5 +30,5 @@ export async function draftEmail(v: VendorRisk, period: string, due: string, ton
     const { email } = await post({ mode: 'email', vendor: { name: v.name, gstin: v.gstin, atRisk: v.atRisk }, period, due, lines, tone });
     if (email) return { text: email, usedAi: true };
   } catch { /* fall through */ }
-  return { text: fallbackEmail(v, period, due), usedAi: false };
+  return { text: fallbackEmail(v, period, due, tone), usedAi: false };
 }
