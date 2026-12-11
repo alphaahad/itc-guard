@@ -1,4 +1,4 @@
-export const REPO_URL = '';
+export const REPO_URL = 'https://github.com/alphaahad/itc-guard';
 
 export default function Writeup() {
   return (
